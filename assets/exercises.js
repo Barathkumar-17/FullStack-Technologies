@@ -6,7 +6,7 @@ const EXERCISES = [
     day: 1,
     date: "2026-12-24", // year-month-day
     title: "Study of understanding and Installing Node.js, Express, Angular, React.js, MongoDB",
-    summary: "What each tool does, how to install it and how to check that it works.",
+    summary: "What each tool does and how it is installed on Windows.",
     folder: "exercise-01"
   }
 ];
