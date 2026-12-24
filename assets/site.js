@@ -85,27 +85,7 @@
       setTimeout(() => button.textContent = "Copy", 1800);
     };
     const box = el("div", { className: "code" });
-    if (pre.dataset.for) box.dataset.for = pre.dataset.for;
     pre.replaceWith(box);
     box.append(el("div", { className: "bar" }, el("span", {}, pre.dataset.name), button), pre);
-  }
-
-  // ---------- Windows / macOS / Linux picker ----------
-  const picker = $("#picker");
-  if (picker) {
-    const root = document.documentElement;
-    const buttons = $$("button", picker);
-    const pick = os => {
-      root.dataset.os = os;
-      buttons.forEach(b => b.setAttribute("aria-pressed", b.value === os));
-    };
-    let saved;
-    try { saved = localStorage.getItem("os"); } catch { /* storage is blocked */ }
-    const ua = navigator.userAgent;
-    pick(saved || (/Mac/.test(ua) ? "mac" : /Linux|X11/.test(ua) && !/Android/.test(ua) ? "linux" : "win"));
-    buttons.forEach(b => b.onclick = () => {
-      pick(b.value);
-      try { localStorage.setItem("os", b.value); } catch { /* storage is blocked */ }
-    });
   }
 }
