@@ -2,46 +2,76 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Full Stack Technologies Lab - Observations</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack Technologies Lab</title>
+  <meta name="description" content="A record of every exercise from the Full Stack Technologies lab.">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main class="index-page">
-    <header class="page-header">
-      <p class="eyebrow">Full Stack Technologies Lab</p>
-      <h1>Observation Index</h1>
-    </header>
-
-    <div class="content">
-      <section class="section">
-        <div class="section-heading">
-          <div>
-            <h2>Lab Observation Index</h2>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Ex No.</th>
-                <th>Date</th>
-                <th>Heading / Title</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1</td>
-                <td>24-DEC-2026</td>
-                <td>
-                  <a href="exercise-1.html">Study of understanding and Installing Node.js, Express, Angular, React.js, MongoDB</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+  <header class="band field">
+    <div class="hero">
+      <div>
+        <h1>Full Stack Technologies Lab</h1>
+        <p>My record of the lab, one exercise for each day, with the steps, code and results.</p>
+        <a class="button" id="latest" href="#exercises">See the exercises</a>
+      </div>
+      <svg class="stack" viewBox="50 4 500 592" role="img" aria-label="The full stack as four layers. Angular or React draws the page, Express handles requests, Node.js runs JavaScript and MongoDB stores the data.">
+        <g>
+          <path fill="#3b2566" d="M300 288 540 408 300 528 60 408z"/>
+          <path fill="#000" opacity=".28" d="M540 408 300 528 60 408 300 288z"/>
+          <path fill="#1f1235" d="M60 408l240 120v58l-240-120z"/>
+          <path fill="#120824" d="M540 408l-240 120v58l240-120z"/>
+          <text transform="translate(60 408) skewY(26.565)" x="20" y="39" font-size="29" fill="#ffffff">MongoDB</text>
+          <text transform="translate(300 528) skewY(-26.565)" x="22" y="37" font-size="23" fill="#fff">stores the data</text>
+        </g>
+        <g>
+          <path fill="#8d5cf5" d="M300 196 540 316 300 436 60 316z"/>
+          <path fill="#000" opacity=".28" d="M540 316 300 436 60 316 300 196z"/>
+          <path fill="#5a24d6" d="M60 316l240 120v58l-240-120z"/>
+          <path fill="#4316aa" d="M540 316l-240 120v58l240-120z"/>
+          <text transform="translate(60 316) skewY(26.565)" x="20" y="39" font-size="29" fill="#ffffff">Node.js</text>
+          <text transform="translate(300 436) skewY(-26.565)" x="22" y="37" font-size="23" fill="#fff">runs JavaScript</text>
+        </g>
+        <g>
+          <path fill="#ff8a6b" d="M300 104 540 224 300 344 60 224z"/>
+          <path fill="#000" opacity=".28" d="M540 224 300 344 60 224 300 104z"/>
+          <path fill="#f4633f" d="M60 224l240 120v58l-240-120z"/>
+          <path fill="#cf4322" d="M540 224l-240 120v58l240-120z"/>
+          <text transform="translate(60 224) skewY(26.565)" x="20" y="39" font-size="29" fill="#1f1235">Express</text>
+          <text transform="translate(300 344) skewY(-26.565)" x="22" y="37" font-size="23" fill="#fff">handles requests</text>
+        </g>
+        <g>
+          <path fill="#ffffff" d="M300 12 540 132 300 252 60 132z"/>
+          <path fill="#efe8ff" d="M60 132l240 120v58l-240-120z"/>
+          <path fill="#d3c4f5" d="M540 132l-240 120v58l240-120z"/>
+          <text transform="translate(60 132) skewY(26.565)" x="20" y="39" font-size="29" fill="#1f1235">Angular / React</text>
+          <text transform="translate(300 252) skewY(-26.565)" x="22" y="37" font-size="23" fill="#1f1235">draws the page</text>
+          <g transform="matrix(1 .5 -1 .5 300 12)">
+            <rect x="34" y="42" width="184" height="172" rx="10" fill="#1f1235" opacity=".22"/>
+            <rect x="26" y="32" width="184" height="172" rx="10" fill="#5a24d6"/>
+            <path d="M26 62h184v132a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#fff"/>
+            <circle cx="42" cy="47" r="5" fill="#ff8a6b"/><circle cx="58" cy="47" r="5" fill="#ffc81f"/><circle cx="74" cy="47" r="5" fill="#fff"/>
+            <rect x="42" y="78" width="66" height="74" rx="6" fill="#ffc81f"/>
+            <path d="M122 84h70M122 104h70M122 124h44" stroke="#1f1235" stroke-width="8" stroke-linecap="round"/>
+            <rect x="122" y="156" width="70" height="28" rx="6" fill="#f4633f"/>
+          </g>
+        </g>
+      </svg>
     </div>
+  </header>
+
+  <main class="band">
+    <section class="index" id="exercises">
+      <h2>Lab exercises</h2>
+      <!-- Filled from assets/exercises.js -->
+      <ol class="days" id="days"></ol>
+      <noscript><p><a href="exercise-01/index.html">Exercise 1</a> (turn on JavaScript to see the full list)</p></noscript>
+    </section>
   </main>
+
+  <footer class="band field"><p>Full Stack Technologies Lab, by Barathkumar. <a href="https://github.com/Barathkumar-17/FullStack-Technologies">Source on GitHub</a></p></footer>
+
+  <script src="assets/exercises.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

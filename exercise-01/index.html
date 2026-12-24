@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack Technologies Lab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<!-- This number must match "no" in assets/exercises.js -->
+<body data-exercise="1">
+  <header class="band field">
+    <div class="ex-head">
+      <a class="back" href="../index.html">All exercises</a>
+      <h1 id="title">Lab exercise</h1>
+      <p class="meta" id="meta"></p>
+    </div>
+  </header>
+
+  <main class="band">
+    <div class="ex">
+      <nav class="contents" id="contents" aria-label="On this page"></nav>
+      <article>
+
+<section id="aim">
+  <h2>Aim</h2>
+  <p>To understand what Node.js, Express, Angular, React.js and MongoDB do, install each one, and check that it works.</p>
+</section>
+
+<section id="together">
+  <h2>How they work together</h2>
+  <p>A full stack app has a part you see (the front end), a part that does the work (the back end) and a place to keep data (the database). Follow one click through all of them.</p>
+  <div class="journey">
+    <div class="lane">
+      <div class="stop" data-stop="browser"><b>Browser</b><span>Page built with Angular or React</span></div>
+      <div class="stop" data-stop="node"><b>Node.js</b><span>Runs the server code</span>
+        <div class="stop" data-stop="express"><b>Express</b><span>Picks the right code to run</span></div>
+      </div>
+      <div class="stop" data-stop="mongo"><b>MongoDB</b><span>Keeps the data</span></div>
+    </div>
+    <p class="say" id="say" aria-live="polite"><b>You click "Show students"</b>The page sends a request to the server: GET /students.</p>
+    <div class="controls">
+      <button class="button plain" id="back" type="button">Back</button>
+      <button class="button" id="next" type="button">Next step</button>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <h2>What each tool is</h2>
+  <div class="table"><table>
+    <thead><tr><th>Tool</th><th>What it is</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Node.js</b></td><td>A program that runs JavaScript outside the browser. It comes with npm, which downloads packages.</td><td>Back end</td></tr>
+      <tr><td><b>Express</b></td><td>A small framework for Node.js that makes web servers and APIs easier to write.</td><td>Back end</td></tr>
+      <tr><td><b>Angular</b></td><td>A complete front-end framework from Google. Uses TypeScript, with routing and forms included.</td><td>Front end</td></tr>
+      <tr><td><b>React.js</b></td><td>A front-end library, started at Facebook, for building pages from reusable components.</td><td>Front end</td></tr>
+      <tr><td><b>MongoDB</b></td><td>A NoSQL database. It stores JSON-like documents in place of rows and tables.</td><td>Database</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:18px">Angular and React do the same job, so a project normally uses only one of them.</p>
+</section>
+
+<section id="procedure">
+  <h2>Procedure</h2>
+  <p>Install Node.js first, because Express, Angular and React all need its npm command. Choose your computer to see the right steps:</p>
+  <div class="picker" id="picker" role="group" aria-label="Your computer">
+    <button type="button" value="win">Windows</button>
+    <button type="button" value="mac">macOS</button>
+    <button type="button" value="linux">Ubuntu</button>
+  </div>
+
+  <div class="tool" id="node">
+    <h3>1. Node.js and npm</h3>
+    <p data-for="win mac">Download the LTS (long-term support) installer from <a href="https://nodejs.org/en/download">nodejs.org</a> and run it with the default options. Then open a new terminal.</p>
+    <p data-for="linux">Add the NodeSource repository, which has a newer version than Ubuntu's own, then install.</p>
+    <pre data-name="Terminal" data-for="linux"><code>curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+sudo apt-get install -y nodejs</code></pre>
+    <p>Check both. Each command should print a version number.</p>
+    <pre data-name="Terminal"><code>node -v
+npm -v</code></pre>
+  </div>
+
+  <div class="tool" id="express">
+    <h3>2. Express</h3>
+    <p>Express is added to each project separately. Make a project folder and install it there.</p>
+    <pre data-name="Terminal"><code>mkdir hello-express
+cd hello-express
+npm init -y
+npm install express</code></pre>
+    <p>Create a file named <code>server.js</code> in that folder:</p>
+    <pre data-name="server.js"><code>const express = require('express');
+const app = express();
+
+app.get('/', (req, res) =&gt; {
+  res.send('Express is working');
+});
+
+app.listen(3000, () =&gt; {
+  console.log('Server running at http://localhost:3000');
+});</code></pre>
+    <p>Run it, then open <code>http://localhost:3000</code> in the browser. Press Ctrl + C to stop.</p>
+    <pre data-name="Terminal"><code>node server.js</code></pre>
+    <div class="output"><b>Expected in the terminal</b><pre><code>Server running at http://localhost:3000</code></pre></div>
+    <div class="output"><b>Expected in the browser</b><pre><code>Express is working</code></pre></div>
+  </div>
+
+  <div class="tool" id="angular">
+    <h3>3. Angular</h3>
+    <p>Leave the Express folder, then install the Angular CLI, the tool that creates and runs Angular projects.</p>
+    <pre data-name="Terminal" data-for="win mac"><code>cd ..
+npm install -g @angular/cli
+ng version</code></pre>
+    <pre data-name="Terminal" data-for="linux"><code>cd ..
+sudo npm install -g @angular/cli
+ng version</code></pre>
+    <p>Create and start an app. Press Enter to accept the default answers.</p>
+    <pre data-name="Terminal"><code>ng new my-angular-app
+cd my-angular-app
+ng serve --open</code></pre>
+    <p>The Angular welcome page opens at <code>http://localhost:4200</code>. Press Ctrl + C to stop.</p>
+  </div>
+
+  <div class="tool" id="react">
+    <h3>4. React.js</h3>
+    <p>React apps are created with a build tool. This uses Vite, since the older <code>create-react-app</code> is no longer recommended.</p>
+    <pre data-name="Terminal"><code>cd ..
+npm create vite@latest my-react-app</code></pre>
+    <p>Choose <b>React</b>, then <b>JavaScript</b>. If it offers to install and start the app, answer No and run:</p>
+    <pre data-name="Terminal"><code>cd my-react-app
+npm install
+npm run dev</code></pre>
+    <p>Open <code>http://localhost:5173</code> to see the starter page. Press Ctrl + C to stop.</p>
+  </div>
+
+  <div class="tool" id="mongodb">
+    <h3>5. MongoDB</h3>
+    <div data-for="win">
+      <ol>
+        <li>Download the MSI installer from the <a href="https://www.mongodb.com/try/download/community">MongoDB Community Server page</a>.</li>
+        <li>Choose <b>Complete</b>, and keep <b>Install MongoDB as a Service</b> ticked so it starts by itself.</li>
+        <li>Install the <a href="https://www.mongodb.com/try/download/shell">MongoDB Shell (mongosh)</a>, which is a separate download.</li>
+      </ol>
+    </div>
+    <p data-for="mac">Install with <a href="https://brew.sh">Homebrew</a>, then start the database.</p>
+    <pre data-name="Terminal" data-for="mac"><code>brew tap mongodb/brew
+brew install mongodb-community
+brew services start mongodb-community</code></pre>
+    <p data-for="linux">These commands are for Ubuntu 24.04 and MongoDB 8.0. For others, see the <a href="https://www.mongodb.com/docs/manual/administration/install-on-linux/">MongoDB Linux guide</a>.</p>
+    <pre data-name="Terminal" data-for="linux"><code>curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+sudo apt-get update
+sudo apt-get install -y mongodb-org
+sudo systemctl enable --now mongod</code></pre>
+    <p>Open the MongoDB shell in a new terminal:</p>
+    <pre data-name="Terminal"><code>mongosh</code></pre>
+    <p>Save one document and read it back:</p>
+    <pre data-name="mongosh"><code>use lab
+db.students.insertOne({ name: "Asha", dept: "CSE" })
+db.students.find()</code></pre>
+    <p>The last command should show the saved document, with an <code>_id</code> that MongoDB adds. Type <code>exit</code> to leave.</p>
+  </div>
+</section>
+
+<section id="problems">
+  <h2>If something goes wrong</h2>
+  <div class="table"><table>
+    <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>node is not recognized</code> or <code>command not found</code></td><td>Close the terminal and open a new one. If it still fails, reinstall Node.js.</td></tr>
+      <tr data-for="win"><td><code>running scripts is disabled on this system</code></td><td>Use Command Prompt instead of PowerShell, or run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> in PowerShell.</td></tr>
+      <tr data-for="mac"><td><code>EACCES: permission denied</code></td><td>Put <code>sudo</code> before the global <code>npm install -g</code> command.</td></tr>
+      <tr><td><code>EADDRINUSE</code></td><td>Another program is using that port. Stop it, or change the port number in <code>server.js</code>.</td></tr>
+      <tr><td><code>ECONNREFUSED 127.0.0.1:27017</code></td><td>MongoDB is not running. <span data-for="win">Start "MongoDB Server" in the Services app.</span><span data-for="mac">Run <code>brew services start mongodb-community</code>.</span><span data-for="linux">Run <code>sudo systemctl start mongod</code>.</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="observation">
+  <h2>Observation</h2>
+  <p>Versions installed on my computer:</p>
+  <!-- TO DO: run each command, then replace the whole "Not recorded yet" cell with <td>your version</td> -->
+  <div class="table"><table>
+    <thead><tr><th>Tool</th><th>Command</th><th>My version</th></tr></thead>
+    <tbody>
+      <tr><td>Node.js</td><td><code>node -v</code></td><td class="blank">Not recorded yet</td></tr>
+      <tr><td>npm</td><td><code>npm -v</code></td><td class="blank">Not recorded yet</td></tr>
+      <tr><td>Express</td><td><code>npm list express</code></td><td class="blank">Not recorded yet</td></tr>
+      <tr><td>Angular CLI</td><td><code>ng version</code></td><td class="blank">Not recorded yet</td></tr>
+      <tr><td>React</td><td><code>npm list react</code></td><td class="blank">Not recorded yet</td></tr>
+      <tr><td>MongoDB</td><td><code>mongod --version</code></td><td class="blank">Not recorded yet</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px">Run the Express and React commands inside their project folders.</p>
+</section>
+
+<section id="result">
+  <h2>Result</h2>
+  <!-- TO DO: write the result in your own words -->
+  <p class="blank">Not written yet.</p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="band field"><p>Full Stack Technologies Lab, by Barathkumar. <a href="../index.html">All exercises</a></p></footer>
+
+  <script src="../assets/exercises.js"></script>
+  <script src="../assets/site.js"></script>
+  <script>
+  {
+    // One request, step by step: [where it is, heading, explanation]
+    const steps = [
+      ["browser", 'You click "Show students"', "The page sends a request to the server: GET /students."],
+      ["express", "Express receives the request", "It matches /students to the function you wrote for that address."],
+      ["node", "Node.js runs your function", "Your code asks the database for the list of students."],
+      ["mongo", "MongoDB finds the data", "It sends the matching documents back to your code."],
+      ["express", "Express sends the reply", "The students go back to the browser as JSON, a text format for data."],
+      ["browser", "The page updates", "Angular or React draws the list, without reloading the page."]
+    ];
+    const byId = id => document.getElementById(id);
+    let step = 0;
+    const show = () => {
+      const [place, heading, text] = steps[step];
+      const title = document.createElement("b");
+      title.textContent = heading;
+      byId("say").replaceChildren(title, text);
+      document.querySelectorAll("[data-stop]").forEach(s => {
+        s.classList.toggle("now", s.dataset.stop === place);
+        s.classList.toggle("on", s.dataset.stop === "node" && place === "express"); // Express runs inside Node.js
+      });
+      byId("back").disabled = step === 0;
+      byId("next").textContent = step === steps.length - 1 ? "Start again" : "Next step";
+    };
+    byId("next").onclick = () => { step = (step + 1) % steps.length; show(); };
+    byId("back").onclick = () => { step--; show(); };
+    show();
+  }
+  </script>
+</body>
+</html>
