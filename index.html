@@ -38,26 +38,26 @@
       font-size: 1.1rem;
     }
 
-    h3 {
-      margin-top: 20px;
-      font-size: 1rem;
-    }
-
     p {
       margin-bottom: 0;
       line-height: 1.5;
     }
 
-    ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
     }
 
-    li {
-      margin-top: 12px;
-      padding: 16px;
+    th,
+    td {
+      padding: 12px;
       border: 1px solid #555;
+      text-align: left;
+    }
+
+    th {
+      background: #eee;
     }
 
     a {
@@ -72,13 +72,24 @@
 
     <section>
       <h2>Lab Observation Index</h2>
-      <ul>
-        <li>
-          <h3>Day 1 - 24 December 2026</h3>
-          <p>Exercise 1</p>
-          <p><a href="exercise-1.html">Open Exercise 1 Observation</a></p>
-        </li>
-      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th>Ex No.</th>
+            <th>Date</th>
+            <th>Heading / Title</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>24 December 2026</td>
+            <td>
+              <a href="exercise-1.html">Study of understanding and Installing Node.js, Express, Angular, React.js, MongoDB</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </main>
 </body>
